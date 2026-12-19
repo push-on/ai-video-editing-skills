@@ -30,7 +30,29 @@ try {
             Write-Host "  installed $($s.Name) -> $target"
         }
     }
-    Write-Host "Done. Restart Claude so it loads the skills."
+    # Fonts: per-user install, no admin. Skips fonts that are already installed.
+    $fontSrc = Join-Path $tmp "ai-video-editing-skills-$branch\fonts"
+    if (Test-Path $fontSrc) {
+        $testOnly = [bool]$env:FONTS_HOME
+        $userFonts = if ($testOnly) { $env:FONTS_HOME } else { Join-Path $env:LOCALAPPDATA "Microsoft\Windows\Fonts" }
+        $sysFonts = Join-Path $env:WINDIR "Fonts"
+        $reg = "HKCU:\Software\Microsoft\Windows NT\CurrentVersion\Fonts"
+        New-Item -ItemType Directory -Force -Path $userFonts | Out-Null
+        if (-not $testOnly -and -not (Test-Path $reg)) { New-Item -Path $reg -Force | Out-Null }
+        $added = 0; $skipped = 0
+        foreach ($font in Get-ChildItem $fontSrc -Recurse -File -Include *.ttf, *.otf) {
+            $target = Join-Path $userFonts $font.Name
+            if ((Test-Path $target) -or (Test-Path (Join-Path $sysFonts $font.Name))) { $skipped++; continue }
+            Copy-Item $font.FullName $target
+            if (-not $testOnly) {
+                $kind = if ($font.Extension -eq ".otf") { "OpenType" } else { "TrueType" }
+                New-ItemProperty -Path $reg -Name "$($font.BaseName) ($kind)" -Value $target -PropertyType String -Force | Out-Null
+            }
+            $added++
+        }
+        Write-Host "  fonts: $added installed, $skipped already there"
+    }
+    Write-Host "Done. Restart Claude so it loads the skills and fonts."
 }
 finally {
     Remove-Item $tmp -Recurse -Force -ErrorAction SilentlyContinue
