@@ -52,7 +52,7 @@ def main():
         row("GPU encoders", bool(hw), ", ".join(hw) or "none (CPU encode is fine)")
         f = subprocess.run(["ffmpeg", "-hide_banner", "-filters"], capture_output=True, text=True).stdout
         row("ffmpeg lut3d filter", " lut3d " in f, "")
-    row("transcribe.py", any((d / "transcribe.py").exists() for d in (Path.cwd(), Path.cwd() / "02 Project files")), "built during setup (Parakeet for English, Deepgram for Bangla)")
+    row("transcribe.py", (Path.home() / "video-edit-tools" / "transcribe.py").exists(), "built during setup (Parakeet for English, Deepgram for Bangla)")
     row("reviewroom", bool(shutil.which("reviewroom")), "optional", "https://github.com/push-on/review-room")
     envf = Path.cwd() / ".env"
     text = envf.read_text(errors="ignore") if envf.exists() else ""

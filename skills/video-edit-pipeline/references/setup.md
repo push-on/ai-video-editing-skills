@@ -30,7 +30,7 @@ Homebrew on a Mac without it: https://brew.sh (one pasted command). After instal
 Python note: on Windows run Python helpers with `python -X utf8 ...`, or Bangla and other non-Latin text crashes the console. On mac/Linux UTF-8 is the default.
 
 ## 3. Transcription (word-level timestamps are required)
-One small script, `transcribe.py`, in the project's `02 Project files`. Build it during setup. It writes word-level JSON (`[{word, start, end}]`) plus a plain transcript to `02 Project files/Transcripts` and reuses them unless the media changed.
+One small script, `~/video-edit-tools/transcribe.py`, shared by every project. Build it during setup. Run it on a project's videos: it writes word-level JSON (`[{word, start, end}]`) plus a plain transcript to that project's `02 Project files/Transcripts` and reuses them unless the media changed.
 
 | Language | Engine | How |
 |---|---|---|

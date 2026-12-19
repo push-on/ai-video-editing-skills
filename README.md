@@ -23,7 +23,7 @@ The installer copies the skills into Claude's skills folder (`~/.claude/skills`)
 | `video-edit-pipeline` | The whole editing workflow, stage by stage: setup, organize, transcribe, rough cut, colour, motion graphics and captions, sound, review, versions, vertical 9:16 and export. Includes the house taste guide and helper scripts. |
 
 ## Transcription
-Setup builds one small script, `transcribe.py`:
+Setup builds one small script, `~/video-edit-tools/transcribe.py`, shared by every project:
 - **English:** NVIDIA Parakeet, offline and free.
 - **Bangla:** Deepgram. A local page on `127.0.0.1` lets you paste your API key safely; it is saved in your home folder and never shown again.
 
