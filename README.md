@@ -14,7 +14,7 @@ curl -fsSL https://raw.githubusercontent.com/push-on/ai-video-editing-skills/mai
 irm https://raw.githubusercontent.com/push-on/ai-video-editing-skills/main/install.ps1 | iex
 ```
 
-The installer copies the skills into Claude's skills folder (`~/.claude/skills`), and into Codex and Gemini too if they are on the computer. A skill that is already installed is moved to `skill-backups` first, never deleted. Restart Claude afterwards.
+The installer copies the skills into Claude's skills folder (`~/.claude/skills`), and into Codex and Gemini too if they are on the computer. It also installs the free fonts in `fonts/` (English sans, serif and display, and Bangla) for your user account, skipping any already installed. No admin password is needed. A skill that is already installed is moved to `skill-backups` first, never deleted. Restart Claude afterwards.
 
 ## What's inside
 
